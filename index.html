@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riser | Better mornings start the night before</title>
+<meta name="description" content="Riser is an alarm clock that locks your phone away overnight. A marketing plan by Sriyansh Pendyala, Seven Lakes High School.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A44'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0z' fill='%23F28C28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1F2A44; --navy2:#2B3857; --orange:#F28C28; --orange2:#FFB066;
+  --cream:#FFF8EE; --soft:#FCE9D2; --ink:#243044; --mute:#5B6780; --line:#EADBC4;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.06em;text-decoration:none;color:var(--navy);font-size:20px}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:22px;font-size:14px;font-weight:600;color:var(--mute);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.links a{text-decoration:none}.links a:hover{color:var(--orange)}
+.links::-webkit-scrollbar{display:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:
+  radial-gradient(900px 480px at 78% 108%,rgba(242,140,40,.95),rgba(242,140,40,0) 62%),
+  radial-gradient(700px 400px at 12% -10%,rgba(255,176,102,.22),rgba(255,176,102,0) 60%),
+  linear-gradient(180deg,#1A2440 0%,#1F2A44 55%,#2B3857 100%);padding:96px 0 120px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange2);margin-bottom:18px}
+.hero h1{font-size:clamp(64px,11vw,132px);font-weight:900;letter-spacing:.03em;line-height:.95}
+.hero h1 span{color:var(--orange)}
+.slogan{font-size:clamp(26px,3.4vw,40px);font-weight:800;margin-top:18px;line-height:1.2}
+.sub{font-size:20px;color:#F6C792;font-weight:600;margin-top:10px}
+.lede{margin-top:26px;font-size:19px;color:#E4E9F3;max-width:560px}
+.btns{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-block;font-weight:800;text-decoration:none;border-radius:999px;padding:15px 28px;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn.primary{background:var(--orange);color:#fff;box-shadow:0 10px 28px rgba(242,140,40,.38)}
+.btn.ghost{border:2px solid rgba(255,255,255,.4);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.hero figure{position:relative}
+.hero figure img{border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.45);aspect-ratio:4/3;object-fit:cover}
+.hero figcaption{font-size:13px;color:#C9D2E5;margin-top:10px;text-align:center}
+
+/* sections */
+section{padding:88px 0}
+section.alt{background:#fff}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;color:var(--navy);font-weight:900;letter-spacing:-.015em;max-width:880px}
+h3{font-size:22px;color:var(--navy);font-weight:800;line-height:1.25;margin-bottom:8px}
+.intro{margin-top:18px;max-width:780px;color:var(--ink)}
+.intro p+p{margin-top:14px}
+b,strong{color:var(--navy)}
+.grid{display:grid;gap:24px;margin-top:40px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--soft);border-radius:var(--radius);padding:30px}
+section.alt .card{background:var(--cream);border:1px solid var(--line)}
+.card.navy,section.alt .card.navy{background:var(--navy);color:#E4E9F3;border:0}.card.navy h3,.card.navy b{color:#fff}
+.card ul{padding-left:20px;margin-top:6px}.card li{margin-bottom:8px}
+.big{font-size:clamp(54px,8vw,92px);font-weight:900;color:var(--orange);line-height:1;letter-spacing:-.02em}
+.stat{font-size:48px;font-weight:900;color:var(--orange);line-height:1}
+.note{font-size:15px;color:var(--mute);margin-top:14px}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 13px;background:var(--orange);color:#fff;margin-bottom:12px}
+.tag.n{background:var(--navy)}
+
+/* figures */
+.fig{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column}
+.fig img{border-radius:12px;width:100%}
+.fig .takeaway{margin-top:14px;font-size:16px;line-height:1.5}
+.fig .takeaway b{display:block;font-size:18px;margin-bottom:4px}
+.fig .src{margin-top:auto;padding-top:12px;font-size:13px;color:var(--mute)}
+.decision{margin-top:10px;font-size:14px;font-weight:700;color:var(--orange)}
+.photo{border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 50px rgba(31,42,68,.18)}
+.photo img{width:100%}
+.slot{border:3px dashed var(--orange);border-radius:var(--radius);background:#FFF3E2;display:none;align-items:center;justify-content:center;text-align:center;padding:40px;min-height:300px;color:#B8620D;font-weight:700}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+
+/* table */
+.tablewrap{overflow-x:auto;margin-top:30px;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:16px}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+tr.riser td{background:#FFF3E2;font-weight:600}
+tr:last-child td{border-bottom:0}
+
+/* cycle steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;counter-reset:s}
+.step{background:var(--navy);color:#fff;border-radius:18px;padding:22px;font-weight:700;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:block;font-size:30px;font-weight:900;color:var(--orange);margin-bottom:6px}
+.step small{display:block;font-weight:500;color:#C9D2E5;margin-top:6px;font-size:14px}
+
+/* brand */
+.swatches{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.sw{width:112px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;text-align:center}
+.sw i{display:block;height:64px}
+.sw span{display:block;padding:8px 4px}
+
+/* qr */
+.qrbox{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+#qr{background:#fff;padding:14px;border-radius:16px;width:188px;height:188px;display:flex;align-items:center;justify-content:center}
+#qr img,#qr canvas{width:160px!important;height:160px!important}
+
+footer{background:var(--navy);color:#C9D2E5;padding:56px 0;font-size:15px}
+footer .big2{font-size:28px;color:#fff;font-weight:800;line-height:1.2}
+footer .small{margin-top:22px;font-size:13px;line-height:1.7;color:#9FB0CC}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+  .hero .wrap,.g2,.g3{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  section{padding:64px 0}.hero{padding:64px 0 84px}
+  .links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Riser home">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1F2A44"/><path d="M12 42a20 20 0 0 1 40 0z" fill="#F28C28"/><rect x="10" y="45" width="44" height="4" rx="2" fill="#FFF8EE"/></svg>
+      RISER
+    </a>
+    <div class="links">
+      <a href="#problem">Problem</a><a href="#customer">Customer</a><a href="#product">Product</a>
+      <a href="#competition">Competition</a><a href="#research">Research</a><a href="#price">Price</a>
+      <a href="#place">Place</a><a href="#promo">Promotion</a><a href="#brand">Brand</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">A marketing plan by Sriyansh Pendyala</span>
+      <h1>RIS<span>E</span>R</h1>
+      <p class="slogan">Better mornings start the night before.</p>
+      <p class="sub">Lock the scroll. Keep the alarm.</p>
+      <p class="lede">Here's the thing about your phone at 1 AM: you usually aren't even looking for anything. You just kind of keep scrolling. Riser is an alarm clock that locks your phone away overnight, so the scrolling stops but the alarm still goes off in the morning.</p>
+      <div class="btns">
+        <a class="btn primary" id="ctaMain" href="#promo">Join the 7-night Riser challenge</a>
+        <a class="btn ghost" href="#product">See the product</a>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/product-render.jpg" alt="Concept render of the Riser alarm clock on a nightstand with a phone docked in it">
+      <figcaption>Concept render of the final Riser design</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">The problem</div>
+    <h2>The 1 AM scroll is a cycle, and it's ridiculously easy to get stuck in.</h2>
+    <div class="intro reveal">
+      <p>I'll be honest, I have caught myself doomscrolling for no reason at all. Not because I wanted to see something, but because my mind has become so habituated to the dopamine cycle that it just kind of does it on its own. And apparently I'm not the only one.</p>
+      <p>In my survey, <b>55% of people said they scroll past their intended bedtime at least 3 nights a week</b>, and 45% said EVERY night. Then the rest of the cycle kicks in: poor sleep, snoozing, being late, and right back to the phone at the bedside.</p>
+    </div>
+
+    <div class="grid g2">
+      <figure class="fig reveal" style="align-self:start">
+        <img src="assets/cycle.jpg" alt="Circular diagram: phone at bedside, late-night scrolling, poor sleep, hitting snooze, chronic lateness, back to phone at bedside" loading="lazy">
+        <figcaption class="takeaway"><b>The late-night cycle</b>Every step feeds the next one, which is why one good night of willpower doesn't fix it.</figcaption>
+      </figure>
+      <div class="grid" style="margin-top:0">
+        <div class="card reveal"><div class="stat">85%</div><p style="margin-top:8px">said late-night phone use hurts their sleep or morning energy at least a little (40% said moderately and 15% said majorly).</p></div>
+        <div class="card reveal"><div class="stat">65%</div><p style="margin-top:8px">have already tried something to cut down screen time before bed, like app limits or Do Not Disturb. Yet 55% still scroll past bedtime 3 or more nights a week. Willpower alone clearly isn't cutting it.</p></div>
+        <p class="note">Source: Riser customer survey (Google Forms), n = 20 respondents. Both statistics come from separate questions, so they don't describe the exact same people.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <figure class="fig reveal">
+        <img src="assets/chart-scroll.png" alt="Pie chart: how often respondents scroll past intended sleep time" loading="lazy">
+        <figcaption class="takeaway"><b>How often do you scroll past your intended sleep time?</b>45% every night, 10% 3 to 5 nights a week, 25% 1 to 2 nights, and 20% rarely or never.</figcaption>
+        <div class="src">Source: Riser customer survey (Google Forms), n = 20</div>
+      </figure>
+      <figure class="fig reveal">
+        <img src="assets/chart-impact.png" alt="Pie chart: impact of late-night phone use on sleep quality or morning energy" loading="lazy">
+        <figcaption class="takeaway"><b>How much does late-night phone use affect you?</b>15% major, 40% moderate, 30% slight, and 15% no impact at all.</figcaption>
+        <div class="src">Source: Riser customer survey (Google Forms), n = 20</div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER -->
+<section class="alt" id="customer">
+  <div class="wrap">
+    <div class="kicker">The customer</div>
+    <h2>Basically people my age: high school and college students who sleep next to their phones.</h2>
+    <div class="intro reveal">
+      <p>My target customer is <b>high school and college students, ages 15 to 23, who use their phone as an alarm and scroll past bedtime.</b> I picked this group because I'm in it, which means I actually know the problem, and because the research backs it up.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal">
+        <h3>Demographic</h3>
+        <ul>
+          <li>Ages 15 to 23</li>
+          <li>High school and college students</li>
+          <li>Own a smartphone: 97% of U.S. adults 18 to 29 do (Pew Research Center, 2026)</li>
+          <li>Active on social media: 95% use YouTube, 79% Instagram, 65% TikTok, and 40% Reddit (Pew, 2026)</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>Psychographic</h3>
+        <ul>
+          <li>Knows they spend too much time on their phone but can't seem to change the habit</li>
+          <li>Wants better sleep and mornings without completely giving up technology</li>
+          <li>Values convenience and simple products</li>
+          <li>Dislikes subscriptions</li>
+          <li>Wants self improvement products that feel practical, not preachy</li>
+          <li>Recognizes that willpower alone often fails at night</li>
+        </ul>
+      </div>
+      <div class="card navy reveal">
+        <h3>Keeping them after the first purchase</h3>
+        <p>Every customer gets the <b>7-night Riser challenge</b>. Each night you track whether you kept your phone locked, and each morning you note how easily you woke up. Then you can share your results, so there's a little community around better nights.</p>
+      </div>
+    </div>
+    <div class="grid g2">
+      <figure class="fig reveal">
+        <img src="assets/chart-age.png" alt="Pie chart: age of survey respondents" loading="lazy">
+        <figcaption class="takeaway"><b>Who answered my survey?</b>65% were 15 to 19, 30% were 11 to 14, and 5% were 24 or older.</figcaption>
+        <div class="src">Source: Riser customer survey (Google Forms), n = 20</div>
+      </figure>
+      <div class="card reveal" style="align-self:start">
+        <h3>An honest limitation</h3>
+        <p>My survey skewed young, and some of the 11 to 14 group is younger than my target. College students are also barely represented. So I'm treating these results as a solid early signal for high school students, and as something I'd still need to test on college students.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section id="product">
+  <div class="wrap">
+    <div class="kicker">The product</div>
+    <h2>Meet Riser: an alarm clock with a phone lock built in.</h2>
+    <div class="intro reveal">
+      <p>You put your phone in at night and it locks. In the morning the alarm goes off, so you don't need your phone sitting next to your bed to wake up. If something urgent comes up, you get <b>two emergency opens</b> before the alarm goes off, so you're never completely cut off from the world.</p>
+    </div>
+
+    <div class="grid g2">
+      <div>
+        <div class="photo reveal" id="protoPhoto">
+          <img src="assets/prototype.jpg" alt="Photo of the Riser prototype" onerror="this.parentElement.style.display='none';document.getElementById('protoSlot').style.display='flex'">
+        </div>
+        <div class="slot reveal" id="protoSlot">Prototype photo goes here.<br>(Add assets/prototype.jpg to the repo.)</div>
+        <p class="cap">Our MVP: an alarm clock with a simple locking compartment for a phone.</p>
+      </div>
+      <div class="photo reveal" style="align-self:start">
+        <img src="assets/product-render.jpg" alt="Concept render of the finished Riser" loading="lazy">
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card reveal"><h3>Who it serves</h3><p>Students who struggle with late-night scrolling, snoozing, and waking up on time.</p></div>
+      <div class="card reveal"><h3>The problem it solves</h3><p>Keeping your phone beside you because it's your alarm makes late-night scrolling easy, and that hurts your sleep and your morning.</p></div>
+      <div class="card reveal"><h3>The value</h3><p>A physical phone lock and an alarm clock in one product, with emergency access, so you can take your phone out of reach at night without losing the alarm you need.</p></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card reveal">
+        <span class="tag">Works now</span>
+        <p>The MVP: a basic alarm clock combined with a simple locking compartment for a phone. It's rough on purpose. Its whole job is to test whether people actually want this behavior, not to show off the final engineering.</p>
+      </div>
+      <div class="card navy reveal">
+        <span class="tag n" style="background:var(--orange)">Still proposed</span>
+        <p>The two emergency opens, wireless charging (30% of my survey wanted it), a stronger lock, and the final design shown in the render above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITION -->
+<section class="alt" id="competition">
+  <div class="wrap">
+    <div class="kicker">The competition</div>
+    <h2>Everything out there fixes the morning OR the night. Nothing fixes both.</h2>
+    <div class="intro reveal">
+      <p>Then again, I didn't want to just assume that, so I looked at what's actually on the market. Here's the thing: every competitor solves one half of the problem. A normal alarm wakes you up but does nothing about the scrolling. A lockbox stops the scrolling but you still need a separate alarm. And premium smart alarms cost a lot and add features that barely anybody asked for.</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table>
+        <thead><tr><th>Product</th><th>Price</th><th>What it does well</th><th>The gap</th></tr></thead>
+        <tbody>
+          <tr><td><b>Cheap generic alarms</b></td><td>$10 to $25</td><td>Basic wake-up</td><td>Does nothing about nighttime phone use</td></tr>
+          <tr><td><b>Clocky</b></td><td>$31.99</td><td>Rolls away so you have to get up, which fights snoozing</td><td>Your phone is still beside the bed at night</td></tr>
+          <tr><td><b>Mindsight Phone Lock Box</b></td><td>About $30</td><td>Physically locks the phone away, and can charge it</td><td>Doesn't replace the phone as an alarm, and closest direct competitor</td></tr>
+          <tr><td><b>Ruggie</b></td><td>About $99</td><td>Alarm mat that only shuts off when you stand on it</td><td>Only fixes the morning, and costs over 3 times as much</td></tr>
+          <tr><td><b>Loftie</b></td><td>About $100+</td><td>Premium design and sleep features</td><td>Expensive, with extras like apps that most of my survey didn't want</td></tr>
+          <tr class="riser"><td><b>Riser</b></td><td>$29.99</td><td>Phone lock + alarm + two emergency opens in one</td><td>Prototype stage, and the final lock and charging are still proposed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Competitor prices are approximate.</p>
+    <figure class="fig reveal" style="margin-top:32px">
+      <img src="assets/market-gap.jpg" alt="Positioning chart: price versus how well a product solves snoozing and phone dependency, with Riser in the gap between cheap alarms and premium alarms" loading="lazy">
+      <figcaption class="takeaway"><b>The market gap</b>Basic alarms are cheap and premium alarms are expensive, but none of them solve snoozing and phone dependency together. Riser fills that space at $29.99.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="wrap">
+    <div class="kicker">The research</div>
+    <h2>What 20 people told me, and what I changed because of it.</h2>
+    <div class="intro reveal">
+      <p>Quick disclaimer: 20 responses is a small sample, so none of this is gospel. But it's real data that I collected myself through a Google Form, and it shaped basically every decision on this page.</p>
+    </div>
+    <div class="grid g2">
+      <figure class="fig reveal">
+        <img src="assets/chart-concern.png" alt="Pie chart: primary concern about locking a phone away overnight" loading="lazy">
+        <figcaption class="takeaway"><b>50% worry about missing emergency calls or texts.</b>It was by far the biggest hesitation about locking a phone away overnight.<div class="decision">Decision: Riser gets two emergency opens.</div></figcaption>
+        <div class="src">Source: Riser customer survey (Google Forms), n = 20</div>
+      </figure>
+      <figure class="fig reveal">
+        <img src="assets/chart-features.png" alt="Pie chart: most important additional feature" loading="lazy">
+        <figcaption class="takeaway"><b>45% want an emergency override, and 30% want wireless charging.</b>Only 10% chose white noise, 10% a companion app, and 5% a sunrise alarm.<div class="decision">Decision: keep Riser simple and skip the extras.</div></figcaption>
+        <div class="src">Source: Riser customer survey (Google Forms), n = 20</div>
+      </figure>
+      <figure class="fig reveal">
+        <img src="assets/chart-price.png" alt="Pie chart: reasonable price for a smart lockbox with an alarm and charger" loading="lazy">
+        <figcaption class="takeaway"><b>65% said under $30 is reasonable,</b> and another 20% said $30 to $50.<div class="decision">Decision: launch at $29.99.</div></figcaption>
+        <div class="src">Source: Riser customer survey (Google Forms), n = 20</div>
+      </figure>
+      <figure class="fig reveal">
+        <img src="assets/chart-likelihood.png" alt="Pie chart: likelihood of using a smart alarm that locks the phone until morning" loading="lazy">
+        <figcaption class="takeaway"><b>40% said they'd be likely to use it</b> (10% very likely and 30% somewhat), 25% were neutral, and 35% said unlikely.<div class="decision">Honest take: not a slam dunk, but a decent start for a product that doesn't exist yet.</div></figcaption>
+        <div class="src">Source: Riser customer survey (Google Forms), n = 20</div>
+      </figure>
+      <figure class="fig reveal" style="grid-column:1/-1">
+        <img src="assets/chart-methods.png" alt="Pie chart: methods respondents have tried to limit screen time before bed" loading="lazy" style="max-width:640px;margin-inline:auto">
+        <figcaption class="takeaway"><b>What people have already tried:</b> 35% use silent or Do Not Disturb, 25% use app blockers or screen time limits, 5% leave the phone in another room, and 35% have tried nothing.<div class="decision">Takeaway: lots of people try software fixes. A physical lock is different.</div></figcaption>
+        <div class="src">Source: Riser customer survey (Google Forms), n = 20</div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="alt" id="price">
+  <div class="wrap">
+    <div class="kicker">Price and pricing strategy</div>
+    <div style="display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap">
+      <div class="big">$29.99</div>
+      <h2 style="max-width:620px">Cheap enough that a student actually buys it.</h2>
+    </div>
+    <div class="intro reveal">
+      <p>Here's my logic. My customers are students, and students are price sensitive (I'm one, I get it). In my survey 65% said under $30 was reasonable and another 20% said $30 to $50, so <b>85% preferred a price below $50</b>.</p>
+      <p>So Riser launches at $29.99, which sits right next to Clocky ($31.99) and a basic lockbox (about $30) but well under Ruggie (about $99) and Loftie (about $100+). That's a mix of <b>competitive pricing and penetration pricing</b>: come in low to get early customers and reviews. It costs more than a basic $10 to $25 alarm because it also has the lock and emergency opens, which is the whole point.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card reveal"><h3>Launch</h3><p>Start near $29.99 to lower the risk of trying an unfamiliar product and build early adoption.</p></div>
+      <div class="card reveal"><h3>Later</h3><p>If people respond well and the final version adds wireless charging or a better lock, Riser could move toward $39.99 to $49.99.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACE -->
+<section id="place">
+  <div class="wrap">
+    <div class="kicker">Place and channels</div>
+    <h2>Sold straight to you, online, where you're already scrolling.</h2>
+    <div class="intro reveal">
+      <p>Riser is sold <b>direct to consumer through its own website</b> and shipped straight to the customer's door. It's promoted mostly on TikTok and Instagram, plus campus marketing. There's no retailer in the middle taking a cut, which keeps costs low and lets me hold the $29.99 price.</p>
+      <p>The channel also matches my customers' habits. Among U.S. adults 18 to 29, 79% use Instagram and 65% use TikTok (Pew Research Center, 2026). So the people I'm trying to reach are already there, and honestly it'd be kind of ironic to reach them anywhere else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOTION -->
+<section class="alt" id="promo">
+  <div class="wrap">
+    <div class="kicker">Promotion</div>
+    <h2>A short reel, a QR code, and one clear thing to do.</h2>
+    <div class="intro reveal">
+      <p>The main promotional tool is a <b>TikTok and Instagram reel</b> showing the cycle: late-night scrolling, then lateness the next morning, and then how Riser interrupts it. It ends on the slogan and a call to action. The audience is students ages 15 to 23.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">Scroll<small>Phone at the bedside, late at night</small></div>
+      <div class="step">Late<small>Snooze, then rush out the door</small></div>
+      <div class="step">Riser<small>The phone is locked away</small></div>
+      <div class="step">Better morning<small>Alarm on, scrolling off</small></div>
+    </div>
+    <div class="grid g2">
+      <div class="card navy reveal">
+        <h3>The call to action</h3>
+        <div class="qrbox">
+          <div id="qr" aria-label="QR code that opens this website"></div>
+          <div>
+            <p><b>Scan to join the 7-night Riser challenge.</b></p>
+            <p style="margin-top:8px">This QR code opens this page. A poster with the slogan and this code is the second promotional piece.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>Building the relationship</h3>
+        <ul>
+          <li><b>The 7-night challenge:</b> customers track whether they kept the phone locked and how well they woke up.</li>
+          <li><b>Customer feedback:</b> I keep collecting it to improve the product.</li>
+          <li><b>Sales tactic, social proof (Cialdini):</b> people are most influenced by the behavior of people similar to themselves, so real results and quotes from students who finish the challenge will go on this site.</li>
+        </ul>
+        <p class="note">No customer testimonials yet. They'll be added once the challenge has real participants.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND -->
+<section id="brand">
+  <div class="wrap">
+    <div class="kicker">Brand identity</div>
+    <h2>Calm, simple, and practical. A habit tool, not "phone jail."</h2>
+    <div class="grid g2">
+      <div class="card reveal">
+        <h3>Look and feel</h3>
+        <ul>
+          <li><b>Name:</b> Riser</li>
+          <li><b>Slogan:</b> "Better mornings start the night before."</li>
+          <li><b>Secondary line:</b> "Lock the scroll. Keep the alarm."</li>
+          <li><b>Font:</b> Inter, a clean sans-serif that feels modern and minimal</li>
+          <li><b>Logo idea:</b> a simple rising sun arc worked into the word Riser</li>
+          <li><b>Personality:</b> supportive, straightforward, and nonjudgmental, focused on changing your environment instead of relying on willpower</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>Colors</h3>
+        <p>Warm sunrise orange for morning and energy, with cream and dark navy to keep it clean and trustworthy.</p>
+        <div class="swatches">
+          <div class="sw"><i style="background:#F28C28"></i><span>Sunrise orange</span></div>
+          <div class="sw"><i style="background:#FFF8EE"></i><span>Cream</span></div>
+          <div class="sw"><i style="background:#1F2A44"></i><span>Navy</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big2">Better mornings start the night before.</div>
+    <p style="margin-top:8px;color:#F6C792;font-weight:600">Lock the scroll. Keep the alarm.</p>
+    <p class="small">
+      Riser is a student marketing plan by Sriyansh Pendyala, Seven Lakes High School.<br>
+      Sources: Riser customer survey (Google Forms), n = 20 respondents. Pew Research Center (2026) for smartphone and social media use among U.S. adults 18 to 29. Competitor prices are approximate. Product images are concept renders and illustrations.
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // Optional: paste a Google Form link here to turn the main button into a real sign-up.
+  var FORM_URL = "";
+  if (FORM_URL) { var b = document.getElementById("ctaMain"); b.href = FORM_URL; b.target = "_blank"; b.rel = "noopener"; }
+
+  try {
+    new QRCode(document.getElementById("qr"), { text: FORM_URL || window.location.href.split("#")[0], width: 160, height: 160, colorDark: "#1F2A44", colorLight: "#ffffff" });
+  } catch (e) { document.getElementById("qr").textContent = "QR"; }
+
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>
